@@ -19,13 +19,13 @@ d2 --bundle --theme 200 --layout elk architecture.d2 architecture-dark.svg
 ## Components
 
 ```
-Emojis/                    static emoji image files (lowercase snake_case)
-scripts/
-  update_emojis.py         scans Emojis/, sanitizes filenames, regenerates
-                            the README table
-  fetch_slack_emojis.py    pulls every custom emoji from a Slack workspace
-                            (emoji.list API), resolves alias chains, downloads
-                            new files into Emojis/, then chains into
-                            update_emojis.py
-  tests/                   pytest unit tests
+Emojis/                             static emoji image files (lowercase snake_case)
+src/slack_emojis/
+  update_emojis.py                  scans Emojis/, sanitizes filenames, regenerates
+                                     the README table
+  fetch_slack_emojis.py             pulls every custom emoji from a Slack workspace
+                                     (emoji.list API), resolves alias chains, downloads
+                                     new files into Emojis/, then chains into
+                                     update_emojis.py
+tests/                               pytest unit tests (mirrors src/slack_emojis/)
 ```
