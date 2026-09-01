@@ -36,7 +36,9 @@ slack_api.class: slack
 
 fetch: fetch_slack_emojis.py {class: python}
 update: update_emojis.py {class: python}
+spec: emoji_spec.py {class: python}
 emojis: Emojis/ {class: storage}
+provenance: provenance.json {shape: document}
 readme: README.md {shape: page}
 ci.class: github_actions
 
@@ -45,6 +47,11 @@ fetch -> slack_api: GET emoji.list {style.animated: true}
 slack_api -> fetch: names + urls, aliases resolved {style.animated: true}
 fetch -> emojis: download new files {style.animated: true}
 fetch -> update: chain {style.stroke-dash: 5}
+
+emojis -> spec: validate: size, format, frames {style.animated: true}
+provenance -> spec: source + license {style.stroke-dash: 5}
 emojis -> update: scan + sanitize filenames
 update -> readme: regenerate table {style.animated: true}
+
+spec -> ci: audit must pass {style.animated: true}
 readme -> ci: pytest + ruff on every PR {style.stroke-dash: 5}
