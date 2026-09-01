@@ -1,17 +1,27 @@
-direction: down
+direction: right
 
 title: {
   label: Slack-Emojis Architecture
   near: top-center
   shape: text
-  style.font-size: 36
+  style.font-size: 28
   style.underline: true
 }
 
 classes: {
-  script: {
-    shape: rectangle
-    style.border-radius: 8
+  slack: {
+    label: Slack emoji.list API
+    icon: https://diagrams.mingrammer.com/img/resources/saas/chat/slack.png
+    shape: image
+  }
+  python: {
+    icon: https://icons.terrastruct.com/dev%2Fpython.svg
+    shape: image
+  }
+  github_actions: {
+    label: GitHub Actions CI
+    icon: https://diagrams.mingrammer.com/img/resources/onprem/ci/github-actions.png
+    shape: image
   }
   storage: {
     shape: cylinder
@@ -22,17 +32,19 @@ classes: {
 }
 
 token: SLACK_TOKEN {shape: document; class: external}
-slack_api: Slack emoji.list API {shape: cloud; class: external}
+slack_api.class: slack
 
-fetch: fetch_slack_emojis.py {class: script}
-update: update_emojis.py {class: script}
+fetch: fetch_slack_emojis.py {class: python}
+update: update_emojis.py {class: python}
 emojis: Emojis/ {class: storage}
 readme: README.md {shape: page}
+ci.class: github_actions
 
 token -> fetch: auth {style.animated: true}
 fetch -> slack_api: GET emoji.list {style.animated: true}
-slack_api -> fetch: emoji names + urls (aliases resolved) {style.animated: true}
+slack_api -> fetch: names + urls, aliases resolved {style.animated: true}
 fetch -> emojis: download new files {style.animated: true}
 fetch -> update: chain {style.stroke-dash: 5}
 emojis -> update: scan + sanitize filenames
 update -> readme: regenerate table {style.animated: true}
+readme -> ci: pytest + ruff on every PR {style.stroke-dash: 5}
