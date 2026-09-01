@@ -1,0 +1,38 @@
+direction: down
+
+title: {
+  label: Slack-Emojis Architecture
+  near: top-center
+  shape: text
+  style.font-size: 36
+  style.underline: true
+}
+
+classes: {
+  script: {
+    shape: rectangle
+    style.border-radius: 8
+  }
+  storage: {
+    shape: cylinder
+  }
+  external: {
+    style.stroke-dash: 5
+  }
+}
+
+token: SLACK_TOKEN {shape: document; class: external}
+slack_api: Slack emoji.list API {shape: cloud; class: external}
+
+fetch: fetch_slack_emojis.py {class: script}
+update: update_emojis.py {class: script}
+emojis: Emojis/ {class: storage}
+readme: README.md {shape: page}
+
+token -> fetch: auth {style.animated: true}
+fetch -> slack_api: GET emoji.list {style.animated: true}
+slack_api -> fetch: emoji names + urls (aliases resolved) {style.animated: true}
+fetch -> emojis: download new files {style.animated: true}
+fetch -> update: chain {style.stroke-dash: 5}
+emojis -> update: scan + sanitize filenames
+update -> readme: regenerate table {style.animated: true}
