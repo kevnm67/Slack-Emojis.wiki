@@ -3,6 +3,11 @@
 - [Home](Home)
 - [Architecture](Architecture)
 
+### Automation
+
+- [Emoji authoring skill](Emoji-Authoring-Skill)
+- [Emoji curator agent](Emoji-Curator-Agent)
+
 ### External
 
 - [Repository](https://github.com/kevnm67/Slack-Emojis)
@@ -17,4 +22,5 @@ make setup
 make test
 make lint
 make build
+python -m slack_emojis.emoji_spec --audit
 ```

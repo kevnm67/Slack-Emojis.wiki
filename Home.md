@@ -7,6 +7,8 @@ plus small Python utilities to maintain them.
 
 - [README](https://github.com/kevnm67/Slack-Emojis/blob/main/README.md) — full emoji table
 - [Architecture](Architecture) — how the pieces fit together
+- [Emoji authoring skill](Emoji-Authoring-Skill) — the add-an-emoji pipeline, Slack's limits, licensing
+- [Emoji curator agent](Emoji-Curator-Agent) — read-only pre-PR audit
 - [src/slack_emojis/update_emojis.py](https://github.com/kevnm67/Slack-Emojis/blob/main/src/slack_emojis/update_emojis.py) — regenerates the README table, sanitizes filenames
 - [src/slack_emojis/fetch_slack_emojis.py](https://github.com/kevnm67/Slack-Emojis/blob/main/src/slack_emojis/fetch_slack_emojis.py) — pulls all custom emojis from a Slack workspace
 - [src/slack_emojis/emoji_spec.py](https://github.com/kevnm67/Slack-Emojis/blob/main/src/slack_emojis/emoji_spec.py) — validates emoji against Slack's limits
