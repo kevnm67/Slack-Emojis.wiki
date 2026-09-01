@@ -3,8 +3,8 @@
 Two standalone Python scripts and a directory of static image assets — no
 services, no runtime, no network boundary beyond the Slack API call itself.
 
-<a href="architecture-dark-6611f48e.svg" target="_blank">
-  <img src="architecture-dark-6611f48e.svg" alt="fetch_slack_emojis.py pulls emoji.list from Slack using SLACK_TOKEN, downloads new files into Emojis/, then chains into update_emojis.py which sanitizes filenames and regenerates README.md" width="100%">
+<a href="architecture-dark-007dbe0d.svg" target="_blank">
+  <img src="architecture-dark-007dbe0d.svg" alt="fetch_slack_emojis.py pulls emoji.list from Slack using SLACK_TOKEN, downloads new files into Emojis/, then chains into update_emojis.py which sanitizes filenames and regenerates README.md" width="100%">
 </a>
 
 *Click diagram to open full size. It is vector, so it stays sharp at any zoom.*
