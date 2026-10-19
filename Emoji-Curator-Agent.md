@@ -35,7 +35,7 @@ git status --porcelain
 
 ## Output
 
-```text
+```markdown
 VERDICT: PASS | FAIL — <one clause>
 
 | Emoji | Status | Detail |
